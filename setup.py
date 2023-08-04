@@ -3,17 +3,17 @@ from setuptools import setup
 from extras import RunFlakesCommand
 
 
-version = '2.4.0'
+version = '2.5.1'
 
 readme_file = os.path.join(os.path.dirname(__file__), 'README.rst')
 with open(readme_file) as f:
     long_description = f.read()
 
 setup(
-    name='django-guardian',
+    name='cuit-django-guardian',
     version=version,
     python_requires='>=3.5',
-    url='http://github.com/django-guardian/django-guardian',
+    url='https://gitlab.cc.columbia.edu/cuit-sis/cuit-django-guardian',
     author='Lukasz Balcerzak',
     author_email='lukaszbalcerzak@gmail.com',
     download_url='https://github.com/django-guardian/django-guardian/tags',

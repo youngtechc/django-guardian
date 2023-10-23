@@ -578,8 +578,7 @@ def get_objects_for_user(user, perms, klass=None, use_groups=True, any_perm=Fals
     # Now we should extract list of pk values for which we would filter
     # queryset
     user_model = get_user_obj_perms_model(queryset.model)
-    direct_foreign_key = not isinstance(user_model,
-                                        get_obj_perm_model_by_conf('USER_OBJ_PERMS_MODEL'))
+    direct_foreign_key = (user_model != get_obj_perm_model_by_conf('USER_OBJ_PERMS_MODEL'))
     user_obj_perms_queryset = filter_perms_queryset_by_objects(
         user_model.objects
         .filter(user=user)
@@ -597,8 +596,7 @@ def get_objects_for_user(user, perms, klass=None, use_groups=True, any_perm=Fals
 
     if use_groups:
         group_model = get_group_obj_perms_model(queryset.model)
-        direct_foreign_key &= not isinstance(group_model,
-                                             get_obj_perm_model_by_conf('GROUP_OBJ_PERMS_MODEL'))
+        direct_foreign_key &= (group_model != get_obj_perm_model_by_conf('GROUP_OBJ_PERMS_MODEL'))
         group_filters = {
             'permission__content_type': ctype,
             'group__%s' % get_user_model().groups.field.related_query_name(): user,

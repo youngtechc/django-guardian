@@ -2,8 +2,7 @@ import os
 from setuptools import setup
 from extras import RunFlakesCommand
 
-
-version = '2.5.3'
+version = '2.5.4'
 
 readme_file = os.path.join(os.path.dirname(__file__), 'README.rst')
 with open(readme_file) as f:
@@ -37,6 +36,8 @@ setup(
                  'Framework :: Django :: 3.0',
                  'Framework :: Django :: 3.1',
                  'Framework :: Django :: 3.2',
+                 'Framework :: Django :: 4.0',
+                 'Framework :: Django :: 4.2',
                  'Intended Audience :: Developers',
                  'License :: OSI Approved :: BSD License',
                  'Operating System :: OS Independent',
@@ -49,6 +50,7 @@ setup(
                  'Programming Language :: Python :: 3.7',
                  'Programming Language :: Python :: 3.8',
                  'Programming Language :: Python :: 3.9',
+                 'Programming Language :: Python :: 3.12',
                  ],
     test_suite='tests.main',
     cmdclass={'flakes': RunFlakesCommand},

@@ -4,6 +4,7 @@ Release 2.5.0 (August 15, 2021)
 * Optimize get_objects_for_user/group if klass is a queryset
 * Add Django 3.2 to test matrix
 * Add check for permission to manage permission.
+* Add Django 4.2 to test matrix
 
 .. important::
     In this release we have fixed security issue. A requirement has been

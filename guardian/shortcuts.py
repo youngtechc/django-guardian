@@ -42,7 +42,7 @@ from guardian.utils import (
     get_anonymous_user,
     get_group_obj_perms_model,
     get_identity,
-    get_user_obj_perms_model,
+    get_user_obj_perms_model, get_obj_perm_model_by_conf,
 )
 
 
@@ -716,19 +716,22 @@ def get_objects_for_user(
     field_pk = user_fields[0]
     values = user_obj_perms_queryset
 
-    handle_pk_field = _handle_pk_field(queryset)
-    if handle_pk_field is not None:
-        values = values.annotate(obj_pk=handle_pk_field(expression=field_pk))
-        field_pk = "obj_pk"
+    if user_model.objects.is_generic():
+        # Direct FK models should not need to cast fk
+        handle_pk_field = _handle_pk_field(queryset)
+        if handle_pk_field is not None:
+            values = values.annotate(obj_pk=handle_pk_field(expression=field_pk))
+            field_pk = "obj_pk"
 
     values = values.values_list(field_pk, flat=True)
     q = Q(pk__in=values)
     if use_groups:
         field_pk = group_fields[0]
         values = groups_obj_perms_queryset
-        if handle_pk_field is not None:
-            values = values.annotate(obj_pk=handle_pk_field(expression=field_pk))
-            field_pk = "obj_pk"
+        if group_model.objects.is_generic():
+            if handle_pk_field is not None:
+                values = values.annotate(obj_pk=handle_pk_field(expression=field_pk))
+                field_pk = "obj_pk"
         values = values.values_list(field_pk, flat=True)
         q |= Q(pk__in=values)
 
@@ -885,10 +888,12 @@ def get_objects_for_group(
     field_pk = fields[0]
     values = groups_obj_perms_queryset
 
-    handle_pk_field = _handle_pk_field(queryset)
-    if handle_pk_field is not None:
-        values = values.annotate(obj_pk=handle_pk_field(expression=field_pk))
-        field_pk = "obj_pk"
+    if group_model.objects.is_generic():
+        # Direct FK models should not need to cast fk
+        handle_pk_field = _handle_pk_field(queryset)
+        if handle_pk_field is not None:
+            values = values.annotate(obj_pk=handle_pk_field(expression=field_pk))
+            field_pk = "obj_pk"
 
     values = values.values_list(field_pk, flat=True)
     return queryset.filter(pk__in=values)
